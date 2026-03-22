@@ -1,0 +1,12 @@
+services:
+  transcribe:
+    build: .
+    image: yt-transcribe
+    env_file:
+      - .env                          # reads OPENAI_API_KEY
+    volumes:
+      - ./output:/output              # transcripts are saved here
+    # Default command — override with: docker compose run transcribe <url> [options]
+    # Example:
+    #   docker compose run --rm transcribe "https://youtu.be/xxx" -f srt -l zh
+    command: ["--help"]
